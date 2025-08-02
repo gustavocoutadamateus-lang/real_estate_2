@@ -1,0 +1,73 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emily - Your AI Real Estate Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script> <!-- ✅ Load JS correctly -->
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="chat-avatar">E</div>
+      <div class="chat-header-content">
+        <h1>Emily</h1>
+        <p>Your AI Real Estate Assistant</p>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">
+        <div class="message-bubble">
+          Hi! I'm Emily, your AI real estate assistant. How can I help you today?
+          <div class="message-time" id="welcomeTime"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="typing-indicator" id="typingIndicator">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+    </div>
+
+    <div class="quick-replies" id="quickReplies">
+      <button class="quick-reply-btn" onclick="sendQuickReply('Schedule meeting')">📅 Schedule meeting</button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('Show me houses')">🏠 Show me houses</button>
+    </div>
+
+    <div class="chat-input-container">
+      <div class="input-wrapper">
+        <input 
+          type="text" 
+          class="chat-input" 
+          id="messageInput" 
+          placeholder="Type your message..."
+          aria-label="Message input"
+          maxlength="500"
+        >
+        <button 
+          class="input-btn mic-btn tooltip" 
+          id="micBtn" 
+          onclick="toggleSpeechRecognition()"
+          aria-label="Voice input"
+          data-tooltip="Voice input"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C13.1 2 14 2.9 14 4V10C14 11.1 13.1 12 12 12S10 11.1 10 10V4C10 2.9 10.9 2 12 2M19 10V12C19 15.3 16.3 18 13 18V20H11V18C7.7 18 5 15.3 5 12V10H7V12C7 14.2 8.8 16 11 16H13C15.2 16 17 14.2 17 12V10H19Z"/>
+          </svg>
+        </button>
+        <button 
+          class="input-btn send-btn" 
+          id="sendBtn" 
+          onclick="sendMessage()"
+          aria-label="Send message"
+        >
+          ➤
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
